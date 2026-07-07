@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskPixel — Your Cozy Productivity Companion</title>
+  <meta name="description" content="TaskPixel is a warm, cozy to-do list app with a pixel-art soul. Organize tasks, stay focused with a Pomodoro timer, and enjoy a beautiful storytelling experience.">
+  <meta name="theme-color" content="#6B4226">
+  <link rel="icon" type="image/png" href="logo.png">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="TaskPixel — Your Cozy Productivity Companion">
+  <meta property="og:description" content="A warm, pixel-art to-do list app with a built-in focus timer and immersive scroll experience.">
+  <meta property="og:image" content="logo.png">
+  <meta name="twitter:card" content="summary">
+
+  <!-- Fonts -->
+  <link rel="dns-prefetch" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Pixelify+Sans:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- Preload first frame for faster perceived load -->
+  <link rel="preload" href="frames/00001.webp" as="image" type="image/webp">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="todo-styles.css">
+</head>
+<body>
+
+  <!-- ═══════════════════ LOADER ═══════════════════ -->
+  <div id="loader" class="loader">
+    <div class="loader-inner">
+      <div class="loader-pixel-icon"><span>📋</span></div>
+      <h2 class="loader-title">TaskPixel</h2>
+      <div class="loader-bar-track"><div class="loader-bar-fill" id="loaderBarFill"></div></div>
+      <p class="loader-text" id="loaderText">Loading frames... 0%</p>
+    </div>
+  </div>
+
+  <!-- ═══════════════════ STORY SECTION ═══════════════════ -->
+  <section id="story-section" class="story-section">
+    <div class="story-sticky">
+      <canvas id="storyCanvas" class="story-canvas"></canvas>
+      <div class="story-parallax-layer" id="parallaxLayer">
+        <div class="parallax-el parallax-el--1" data-speed="0.3">📝</div>
+        <div class="parallax-el parallax-el--2" data-speed="0.5">✅</div>
+        <div class="parallax-el parallax-el--3" data-speed="0.2">📅</div>
+        <div class="parallax-el parallax-el--4" data-speed="0.6">⭐</div>
+        <div class="parallax-el parallax-el--5" data-speed="0.15">🎯</div>
+        <div class="parallax-el parallax-el--6" data-speed="0.45">💡</div>
+      </div>
+      <div class="story-vignette"></div>
+      <div class="story-text-overlay" id="storyText1" data-start="0.0" data-end="0.2">
+        <div class="story-text-card">
+          <h2>Feeling overwhelmed?</h2>
+          <p>Tasks piling up. Deadlines looming.<br>Sound familiar?</p>
+        </div>
+      </div>
+      <div class="story-text-overlay" id="storyText2" data-start="0.25" data-end="0.45">
+        <div class="story-text-card">
+          <h2>A new dawn approaches.</h2>
+          <p>What if there was a better way<br>to organize your day?</p>
+        </div>
+      </div>
+      <div class="story-text-overlay" id="storyText3" data-start="0.50" data-end="0.70">
+        <div class="story-text-card">
+          <h2>Meet TaskPixel.</h2>
+          <p>Your cozy productivity companion<br>that makes planning feel like play.</p>
+        </div>
+      </div>
+      <div class="story-text-overlay" id="storyText4" data-start="0.75" data-end="0.95">
+        <div class="story-text-card">
+          <h2>Peace of mind, achieved.</h2>
+          <p>Organized tasks. Clear mind.<br>Time to enjoy your day.</p>
+        </div>
+      </div>
+      <div class="story-progress" id="storyProgress"><div class="story-progress-fill" id="storyProgressFill"></div></div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ TASKPIXEL APP ═══════════════════ -->
+  <section id="app-section" class="app-section">
+    <!-- Wood-grain header -->
+    <header class="app-header">
+      <div class="app-header-inner">
+        <div class="app-logo">
+          <img src="logo.png" alt="TaskPixel Logo" class="app-logo-img">
+          <div>
+            <h1 class="app-logo-text">TaskPixel</h1>
+            <p class="app-tagline">Your cozy productivity companion</p>
+          </div>
+        </div>
+        <div class="app-header-date" id="appDate"></div>
+      </div>
+    </header>
+
+    <div class="app-body">
+      <!-- ── Main Column ── -->
+      <main class="app-main">
+        <!-- Add Task Card -->
+        <div class="add-task-card" id="addTaskCard">
+          <form id="addTaskForm" class="add-task-form">
+            <input type="text" id="taskInput" class="task-input" placeholder="What needs to be done?" autocomplete="off" maxlength="140">
+            <div class="add-task-row">
+              <div class="add-task-options">
+                <select id="taskCategory" class="skeuo-select">
+                  <option value="personal">🏠 Personal</option>
+                  <option value="work">💼 Work</option>
+                  <option value="urgent">🔥 Urgent</option>
+                </select>
+                <select id="taskPriority" class="skeuo-select">
+                  <option value="low">Low</option>
+                  <option value="medium">Medium</option>
+                  <option value="high">High</option>
+                </select>
+                <input type="date" id="taskDueDate" class="skeuo-select date-input">
+              </div>
+              <button type="submit" class="skeuo-btn add-btn" id="addTaskBtn">
+                <span class="btn-icon">+</span> Add Task
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Filters -->
+        <div class="filters-bar">
+          <div class="filter-pills" id="filterPills">
+            <button class="filter-pill active" data-filter="all">All</button>
+            <button class="filter-pill" data-filter="active">Active</button>
+            <button class="filter-pill" data-filter="completed">Done</button>
+          </div>
+          <div class="search-bar">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="searchInput" class="search-input" placeholder="Search tasks...">
+          </div>
+        </div>
+
+        <!-- Task List -->
+        <div class="task-list" id="taskList"></div>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="emptyState" style="display:none;">
+          <div class="empty-icon">📝</div>
+          <p class="empty-text">No tasks here yet!</p>
+          <p class="empty-sub">Add your first task above to get started.</p>
+        </div>
+      </main>
+
+      <!-- ── Sidebar ── -->
+      <aside class="app-sidebar">
+        <!-- Timer Card -->
+        <div class="timer-card" id="timerCard">
+          <h3 class="card-title">Focus Timer</h3>
+          <!-- Duration presets -->
+          <div class="timer-presets" id="timerPresets">
+            <button class="preset-chip active" data-minutes="25">25m</button>
+            <button class="preset-chip" data-minutes="50">50m</button>
+            <button class="preset-chip" data-minutes="custom">Custom</button>
+          </div>
+          <div class="timer-custom-wrap" id="timerCustomWrap" style="display:none;">
+            <input type="number" id="timerCustomInput" class="timer-custom-input" min="1" max="180" value="10" placeholder="min">
+            <span class="timer-custom-label">minutes</span>
+            <button class="skeuo-btn timer-btn secondary timer-custom-set" id="timerCustomSet">Set</button>
+          </div>
+          <div class="timer-dial" id="timerDial">
+            <svg class="timer-svg" viewBox="0 0 200 200">
+              <defs>
+                <linearGradient id="timerGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" style="stop-color:#E8965A"/>
+                  <stop offset="100%" style="stop-color:#9B7ED9"/>
+                </linearGradient>
+              </defs>
+              <circle cx="100" cy="100" r="88" class="timer-track"/>
+              <circle cx="100" cy="100" r="88" class="timer-fill" id="timerFill"/>
+              <g class="timer-ticks" id="timerTicks"></g>
+              <text x="100" y="92" text-anchor="middle" class="timer-time" id="timerDisplay">25:00</text>
+              <text x="100" y="112" text-anchor="middle" class="timer-label" id="timerLabel">Focus</text>
+            </svg>
+          </div>
+          <div class="timer-controls">
+            <button class="skeuo-btn timer-btn" id="timerStartBtn">Start</button>
+            <button class="skeuo-btn timer-btn secondary" id="timerResetBtn">Reset</button>
+          </div>
+          <div class="timer-mode-toggle">
+            <label class="toggle-label">
+              <input type="checkbox" id="pomodoroToggle">
+              <span class="toggle-switch"></span>
+              <span class="toggle-text">Pomodoro Mode</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Daily Summary Card -->
+        <div class="summary-card" id="summaryCard">
+          <h3 class="card-title">Today's Progress</h3>
+          <div class="summary-visual">
+            <div class="summary-ring-wrap">
+              <svg class="summary-ring" viewBox="0 0 120 120">
+                <circle cx="60" cy="60" r="52" class="summary-track"/>
+                <circle cx="60" cy="60" r="52" class="summary-fill" id="summaryFill"/>
+              </svg>
+              <span class="summary-pct" id="summaryPct">0%</span>
+            </div>
+          </div>
+          <div class="summary-stats">
+            <div class="stat"><span class="stat-num" id="statCompleted">0</span><span class="stat-label">Done</span></div>
+            <div class="stat"><span class="stat-num" id="statRemaining">0</span><span class="stat-label">Left</span></div>
+            <div class="stat"><span class="stat-num" id="statTotal">0</span><span class="stat-label">Total</span></div>
+          </div>
+          <div class="summary-message" id="summaryMessage">Add some tasks to get started!</div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>

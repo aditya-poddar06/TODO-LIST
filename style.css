@@ -1,0 +1,214 @@
+/* ══════════════════════════════════════════
+   DESIGN SYSTEM — TOKENS
+   ══════════════════════════════════════════ */
+:root {
+  --bg-deep: #0a0a12;
+  --bg-card: rgba(255,255,255,0.04);
+  --bg-card-hover: rgba(255,255,255,0.08);
+  --glass: rgba(15,15,25,0.7);
+  --glass-border: rgba(255,255,255,0.08);
+  --text-primary: #f0eef6;
+  --text-secondary: #9b97b0;
+  --text-muted: #5e5a72;
+  --accent-1: #a78bfa;
+  --accent-2: #f472b6;
+  --accent-3: #38bdf8;
+  --accent-gradient: linear-gradient(135deg, #a78bfa, #f472b6, #38bdf8);
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-xl: 32px;
+  --shadow-glow: 0 0 60px rgba(167,139,250,0.15);
+  --font-display: 'Outfit', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-pixel: 'Silkscreen', cursive;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ══════════════════════════════════════════
+   RESET & BASE
+   ══════════════════════════════════════════ */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+body {
+  font-family: var(--font-body);
+  background: var(--bg-deep);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+button { cursor: pointer; border: none; background: none; font-family: inherit; color: inherit; }
+input, select { font-family: inherit; }
+
+/* ══════════════════════════════════════════
+   LOADER
+   ══════════════════════════════════════════ */
+.loader {
+  position: fixed; inset: 0; z-index: 9999;
+  background: var(--bg-deep);
+  display: flex; align-items: center; justify-content: center;
+  transition: opacity 0.8s var(--ease-out), visibility 0.8s;
+}
+.loader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+.loader-inner { text-align: center; }
+.loader-pixel-icon { font-size: 3rem; margin-bottom: 1rem; animation: loaderBounce 1.2s infinite var(--ease-spring); }
+@keyframes loaderBounce { 0%,100%{ transform:translateY(0) } 50%{ transform:translateY(-12px) } }
+.loader-title { font-family: var(--font-pixel); font-size: 1.5rem; letter-spacing: 2px; margin-bottom: 1.5rem; background: var(--accent-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.loader-bar-track { width: 240px; height: 6px; border-radius: 3px; background: rgba(255,255,255,0.08); overflow: hidden; margin: 0 auto 1rem; }
+.loader-bar-fill { height: 100%; width: 0%; border-radius: 3px; background: var(--accent-gradient); transition: width 0.15s linear; }
+.loader-text { font-size: 0.8rem; color: var(--text-muted); font-family: var(--font-pixel); }
+
+
+/* ══════════════════════════════════════════
+   STORY SECTION — SCROLL ANIMATION
+   ══════════════════════════════════════════ */
+.story-section {
+  position: relative;
+  height: 400vh; /* scroll distance for smooth animation */
+}
+.story-sticky {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+}
+.story-canvas {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: contain;
+}
+.story-vignette {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at center, transparent 50%, var(--bg-deep) 100%);
+  pointer-events: none; z-index: 2;
+}
+
+/* Parallax floating elements */
+.story-parallax-layer { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.parallax-el {
+  position: absolute; font-size: 1.8rem; opacity: 0;
+  transition: opacity 0.5s;
+  filter: blur(1px);
+}
+.parallax-el--1 { top: 15%; left: 8%; }
+.parallax-el--2 { top: 70%; left: 5%; }
+.parallax-el--3 { top: 20%; right: 10%; }
+.parallax-el--4 { top: 80%; right: 8%; }
+.parallax-el--5 { top: 45%; left: 3%; }
+.parallax-el--6 { top: 55%; right: 4%; }
+
+/* Text overlays */
+.story-text-overlay {
+  position: absolute; z-index: 5;
+  display: flex; align-items: center; justify-content: center;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.1s, transform 0.1s;
+}
+.story-text-overlay.left { left: 4%; right: auto; }
+.story-text-overlay.right { right: 4%; left: auto; }
+
+/* position text overlays */
+#storyText1 { bottom: 8%; left: 5%; }
+#storyText2 { top: 10%; right: 5%; }
+#storyText3 { bottom: 10%; right: 5%; }
+#storyText4 { top: 50%; left: 50%; transform: translate(-50%, -50%) translateY(30px); }
+
+.story-text-card {
+  background: rgba(15, 15, 25, 0.85);
+  border: 4px solid var(--accent-1);
+  border-radius: var(--radius-md);
+  padding: 1.5rem 2rem;
+  max-width: 380px;
+  text-align: center;
+  position: relative;
+  box-shadow: 6px 6px 0px rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+}
+
+.story-text-card h2 {
+  font-family: var(--font-pixel); font-size: 1.1rem;
+  font-weight: normal; margin-bottom: 0.8rem;
+  color: var(--text-primary); line-height: 1.4;
+}
+.story-text-card p { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6; font-family: var(--font-pixel); }
+
+/* Sleek minimal arrows for the speech bubbles */
+.story-text-card::after {
+  content: '';
+  position: absolute;
+  width: 0; height: 0;
+  border-style: solid;
+}
+
+/* 1 is bottom-left, points top-right */
+#storyText1 .story-text-card::after {
+  top: -20px; right: 40px;
+  border-width: 0 0 20px 20px;
+  border-color: transparent transparent var(--accent-1) transparent;
+}
+
+/* 2 is top-right, points bottom-left */
+#storyText2 .story-text-card::after {
+  bottom: -20px; left: 40px;
+  border-width: 20px 20px 0 0;
+  border-color: var(--accent-1) transparent transparent transparent;
+}
+
+/* 3 is bottom-right, points top-left */
+#storyText3 .story-text-card::after {
+  top: -20px; left: 40px;
+  border-width: 0 20px 20px 0;
+  border-color: transparent transparent var(--accent-1) transparent;
+}
+
+/* 4 is center, points down to the app/result */
+#storyText4 .story-text-card::after {
+  bottom: -20px; left: 50%;
+  transform: translateX(-50%);
+  border-width: 20px 20px 0 20px;
+  border-color: var(--accent-1) transparent transparent transparent;
+}
+
+/* Progress bar */
+.story-progress {
+  position: absolute; left: 2rem; top: 50%; transform: translateY(-50%);
+  width: 4px; height: 120px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 2px; z-index: 10; overflow: hidden;
+}
+.story-progress-fill {
+  width: 100%; height: 0%;
+  background: var(--accent-gradient);
+  border-radius: 2px;
+  transition: height 0.05s linear;
+}
+
+
+/* ══════════════════════════════════════════
+   RESPONSIVE
+   ══════════════════════════════════════════ */
+@media (max-width: 768px) {
+  .story-section { height: 300vh; }
+  .story-text-card { max-width: 260px; padding: 1rem 1.2rem; }
+  .story-text-card h2 { font-size: 1.1rem; }
+  .story-text-card p { font-size: 0.8rem; }
+  .story-text-emoji { font-size: 2rem; }
+  .story-progress { display: none; }
+  .parallax-el { display: none; }
+  #storyText1 { bottom: 6%; left: 3%; }
+  #storyText2 { top: 6%; right: 3%; }
+  #storyText3 { bottom: 6%; right: 3%; }
+}
+
+@media (max-width: 480px) {
+  .story-section { height: 250vh; }
+  .story-text-card { max-width: 220px; padding: 0.8rem 1rem; }
+  .story-text-card h2 { font-size: 1rem; }
+}
